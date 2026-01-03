@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Profile - ETOS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Google Font: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #c9d6ff;
+            background: linear-gradient(to right, #e2e2e2, #c9d6ff);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            width: 100%;
+            position: absolute;
+            top: 0;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: transparent;
+            z-index: 1000;
+        }
+
+        .navbar .brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .navbar .links a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .navbar .links a:hover {
+            color: #512da8;
+        }
+
+        .navbar .login-btn {
+            padding: 10px 20px;
+            background-color: #512da8;
+            color: white;
+            border-radius: 20px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .navbar .login-btn:hover {
+            background-color: #5c6bc0;
+            transform: translateY(-3px);
+        }
+
+        /* Hero Section */
+        .hero {
+            color: #333;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .hero .btn {
+            padding: 15px 40px;
+            background-color: #512da8;
+            color: white;
+            border-radius: 30px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .hero .btn:hover {
+            background-color: #5c6bc0;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .navbar .brand {
+                font-size: 1.5rem;
+            }
+
+            .navbar .links a {
+                font-size: 0.9rem;
+            }
+        }
+        /* Dropdown Menu */
+        .dropdown {
+            padding: 20px 5px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            padding: 10px 10px;
+            margin-top: 20px;
+            border-radius: 9px;
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: ;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .dropdown-content a {
+            color: black;
+            padding: 15px 10px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Profile Update Form Styles */
+        .profile-update {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 400px;
+        }
+
+        .profile-update h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .profile-update form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-update input {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .profile-update .btn {
+            padding: 12px;
+            background-color: #512da8;
+            color: white;
+            border-radius: 5px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .profile-update .btn:hover {
+            background-color: #5c6bc0;
+            transform: translateY(-3px);
+        }
+
+        .profile-update .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .profile-update p {
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .profile-update a {
+            color: #512da8;
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-update {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="brand">ETOS</div>
+        <div class="links">
+            <a href="{% url 'home_redirect' %}">Home</a>
+            <div class="dropdown">
+                <a href="#">{{ user.first_name }} {{ user.last_name }} <i class="fa fa-caret-down"></i></a>
+                <div class="dropdown-content">
+                    <a href="{% url 'update_profile' %}"> Update </a>
+                    <a href="{% url 'logout' %}">Logout</a>
+                </div>
+            </div>
+        </div>
+
+
+
+    </nav>
+
+    <!-- Profile Update Form -->
+    <div class="profile-update">
+        <h2>Update Profile</h2>
+        <form action="{% url 'update_profile' %}" method="post">
+            {% csrf_token %}
+            <input type="text" name="first_name" placeholder="First Name" required value="{{ user.first_name }}">
+            <input type="text" name="last_name" placeholder="Last Name" required value="{{ user.last_name }}">
+            <input type="text" name="username" placeholder="Username" required value="{{ user.username }}">
+            <input type="email" name="email" placeholder="Your Email" required value="{{ user.email }}">
+            <input type="password" name="password" placeholder="New Password" required>
+            <button type="submit" class="btn">Update Profile</button>
+        </form>
+    </div>
+
+</body>
+</html>

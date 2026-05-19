@@ -56,7 +56,10 @@ cd etos
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
+# Unix/macOS
+source .venv/bin/activate
+# Windows
+.venv\Scripts\activate
 ```
 
 3. Install dependencies:
@@ -65,7 +68,7 @@ source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-4. Install Django (currently not pinned in `requirements.txt`, but required by codebase):
+4. Ensure Django is installed (the app requires Django; if missing from your environment):
 
 ```bash
 pip install "Django>=5.1,<5.2"
@@ -198,7 +201,7 @@ No `LICENSE` file was detected. Treat the project as **all rights reserved** unt
 
 ## Author
 
-- **Shankar** (`shankar5455`, `pillyigshankar@gmail.com`) inferred from repository metadata.
+- **Shankar** (`shankar5455`) inferred from repository metadata.
 
 ---
 

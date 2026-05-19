@@ -201,7 +201,7 @@ No `LICENSE` file was detected. Treat the project as **all rights reserved** unt
 
 ## Author
 
-- **Shankar** (`shankar5455`) inferred from repository metadata.
+- **Shankar** (GitHub: `pillyigshankar`; recent commit author alias: `shankar5455`) inferred from repository metadata.
 
 ---
 
